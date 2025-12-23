@@ -1,0 +1,428 @@
+/* GLOBAL SETTINGS */
+* {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-primary-color: #4e54c8;      /* Deep Purple/Blue */
+    -fx-secondary-bg: #f4f7fc;       /* Very light cool gray */
+    -fx-text-color: #2d3436;
+    -fx-text-muted: #8395a7;
+    -fx-card-bg: #ffffff;
+    -fx-success: #00b894;
+    -fx-danger: #d63031;
+}
+
+.main-container {
+    -fx-background-color: -fx-secondary-bg;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    -fx-background-color: -fx-card-bg;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 0);
+}
+
+.logo-text {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-primary-color;
+}
+
+.logo-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: -fx-text-muted;
+    -fx-padding: 8 0 0 0;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 20;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #f1f2f6;
+    -fx-text-fill: -fx-primary-color;
+}
+
+.nav-button.active {
+    -fx-background-color: rgba(78, 84, 200, 0.1); /* Light Primary */
+    -fx-text-fill: -fx-primary-color;
+    -fx-font-weight: bold;
+}
+
+/* User Profile in Sidebar */
+.user-profile {
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 10;
+    -fx-padding: 15;
+}
+.user-name { -fx-font-weight: bold; -fx-text-fill: -fx-text-color; }
+.user-role { -fx-font-size: 11px; -fx-text-fill: -fx-text-muted; }
+
+/* --- CONTENT AREA --- */
+.header-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -fx-text-color;
+}
+
+.header-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-text-muted;
+}
+
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-color;
+    -fx-padding: 10 0 5 0;
+}
+
+/* --- BUTTONS --- */
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #4e54c8, #8f94fb);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 30;
+    -fx-padding: 10 25;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(78, 84, 200, 0.3), 10, 0, 0, 5);
+}
+.btn-primary:hover {
+    -fx-opacity: 0.9;
+}
+
+/* --- SUMMARY CARDS --- */
+.summary-card {
+    -fx-background-color: -fx-card-bg;
+    -fx-background-radius: 20;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 15, 0, 0, 5);
+    -fx-min-width: 200;
+}
+
+.card-title {
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.card-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: 900;
+    -fx-padding: 5 0;
+}
+
+.card-subtext {
+    -fx-font-size: 11px;
+    -fx-text-fill: #b2bec3;
+}
+
+/* Colored Accents for Cards */
+.card-income .card-value { -fx-text-fill: -fx-success; }
+.card-expense .card-value { -fx-text-fill: -fx-danger; }
+.card-balance .card-value { -fx-text-fill: -fx-primary-color; }
+
+/* --- TABLE VIEW --- */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15;
+    -fx-border-color: transparent;
+    /* Soft shadow behind the table */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 10, 0, 0, 0);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -fx-card-bg;
+    -fx-background-radius: 15 15 0 0;
+    -fx-padding: 5;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 45px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.table-row-cell {
+    -fx-background-color: -fx-card-bg;
+    -fx-border-color: transparent transparent #f1f2f6 transparent;
+    -fx-cell-size: 55px; /* Taller rows */
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -fx-card-bg; /* Keep them all white for modern look */
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #f8f9fa;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #eef1ff;
+    -fx-background-insets: 0;
+    -fx-text-fill: -fx-primary-color;
+}
+
+/* Danger Button from previous step */
+.btn-danger {
+    -fx-background-color: #ffe6e6;
+    -fx-text-fill: #d63031;
+    -fx-background-radius: 5;
+    -fx-font-weight: bold;
+    -fx-padding: 5 12;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+.btn-danger:hover {
+    -fx-background-color: #d63031;
+    -fx-text-fill: white;
+}
+
+/* Remove Scrollbar track */
+.table-view .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+.table-view .scroll-bar:vertical .thumb {
+    -fx-background-color: #dfe6e9;
+    -fx-background-radius: 5em;
+}
+
+
+
+
+/* --- FORM STYLING --- */
+
+/* The White Card Container */
+.form-card {
+    -fx-background-color: -fx-card-bg;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 20, 0, 0, 10);
+}
+
+.card-title-large {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-color;
+    -fx-padding: 0 0 10 0;
+}
+
+/* Input Labels */
+.input-label {
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Common Input Field Styling (TextField, ComboBox, DatePicker) */
+.input-field {
+    -fx-background-color: #f8f9fa; /* Very light gray */
+    -fx-border-color: #e9ecef;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12;
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-text-color;
+}
+
+.input-field:focused {
+    -fx-background-color: #ffffff;
+    -fx-border-color: -fx-primary-color;
+    -fx-effect: dropshadow(three-pass-box, rgba(78, 84, 200, 0.1), 5, 0, 0, 2);
+}
+
+/* Fix specific issues with ComboBox and DatePicker looking different */
+.combo-box, .date-picker {
+    -fx-padding: 0; /* Let the internal cells handle padding */
+}
+
+.combo-box .list-cell, .date-picker .text-field {
+    -fx-padding: 9 12; /* Match text field padding */
+}
+
+.date-picker .arrow-button, .combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.date-picker .arrow-button .arrow, .combo-box .arrow-button .arrow {
+    -fx-background-color: -fx-text-muted;
+}
+
+/* TextArea Specifics */
+.text-area.input-field {
+    -fx-padding: 0;
+}
+.text-area .content {
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 8;
+}
+.text-area:focused .content {
+    -fx-background-color: #ffffff;
+}
+
+/* Secondary/Transparent Button for Cancel */
+.btn-transparent {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+.btn-transparent:hover {
+    -fx-text-fill: -fx-text-color;
+    -fx-underline: true;
+}
+
+/* Secondary outlined button (Back button) */
+.btn-secondary {
+    -fx-background-color: transparent;
+    -fx-border-color: #dfe6e9;
+    -fx-border-radius: 30;
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20;
+    -fx-cursor: hand;
+}
+.btn-secondary:hover {
+    -fx-background-color: #f1f2f6;
+    -fx-text-fill: -fx-text-color;
+}
+.form-card{
+    -fx-padding: 40 40;
+}
+
+
+
+
+
+
+
+/* --- GLOBAL DEFAULTS --- */
+.root {
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+/* --- LOGIN BACKGROUND --- */
+.login-root {
+    /* Direct colors to avoid resolution errors */
+    -fx-background-color: linear-gradient(to bottom right, #4e54c8, #8f94fb);
+}
+
+/* --- THE CARD --- */
+.login-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 20, 0, 0, 10);
+    -fx-padding: 40;
+}
+
+/* --- TYPOGRAPHY --- */
+.logo-text {
+    -fx-font-size: 32px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #4e54c8;
+}
+
+.logo-subtitle {
+    -fx-font-size: 32px;
+    -fx-font-weight: 300;
+    -fx-text-fill: #2f3542;
+}
+
+.login-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2f3542;
+}
+
+.login-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #747d8c;
+}
+
+/* --- INPUT FIELDS --- */
+.input-label {
+    -fx-text-fill: #2f3542;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.input-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dcdde1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12;
+    -fx-font-size: 14px;
+}
+
+.input-field:focused {
+    -fx-border-color: #4e54c8;
+    -fx-border-width: 1.5;
+}
+
+/* --- BUTTONS (Hardcoded colors to prevent ClassCastException) --- */
+.btn-login {
+    -fx-background-color: #4e54c8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-padding: 12 0;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.btn-login:hover {
+    /* Using direct HEX instead of variable to fix the error */
+    -fx-background-color: #3f44a1;
+}
+
+.btn-transparent {
+    -fx-background-color: transparent;
+    -fx-text-fill: #747d8c;
+    -fx-cursor: hand;
+}
+
+.btn-transparent:hover {
+    -fx-text-fill: #2f3542;
+}
+
+.link-label {
+    -fx-text-fill: #4e54c8;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+/* Pie chart */
+
+/* --- PIE CHART COLORS --- */
+/* These override the default JavaFX colors with your app's palette */
+.default-color0.chart-pie { -fx-pie-color: #1e90ff; } /* Primary Indigo */
+.default-color1.chart-pie { -fx-pie-color: #ff4757; } /* Expense Red */
+.default-color2.chart-pie { -fx-pie-color: #2ed573; } /* Income Green */
+.default-color3.chart-pie { -fx-pie-color: #ffa502; } /* Warning Orange */
+.default-color4.chart-pie { -fx-pie-color: #1e90ff; } /* Info Blue */
+
+/* Pie Chart Labels and Legend */
+.chart-pie-label {
+    -fx-fill: #2f3542;
+    -fx-font-size: 13px;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 20 0 0 0;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #747d8c;
+    -fx-font-size: 13px;
+}

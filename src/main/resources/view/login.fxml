@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane prefHeight="650.0" prefWidth="900.0" styleClass="login-root"
+           stylesheets="@style.css"
+           xmlns="http://javafx.com/javafx/19"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.LoginController">
+
+    <children>
+        <!-- Center Login Card -->
+        <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity"
+              prefWidth="420.0" spacing="30.0" styleClass="login-card">
+
+            <!-- Branding -->
+            <VBox alignment="CENTER" spacing="5">
+                <HBox alignment="CENTER" spacing="5">
+                    <Label styleClass="logo-text" text="BDP" />
+
+                </HBox>
+                <Label styleClass="login-title" text="Welcome Back" />
+                <Label styleClass="login-subtitle" text="Enter your credentials to access your account" />
+            </VBox>
+
+            <!-- Inputs -->
+            <VBox spacing="15.0">
+                <children>
+                    <VBox spacing="8.0">
+                        <Label styleClass="input-label" text="Email Address" />
+                        <TextField fx:id="emailField" promptText="example@mail.com" styleClass="input-field" />
+                    </VBox>
+
+                    <VBox spacing="8.0">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="input-label" text="Password" />
+                            <Pane HBox.hgrow="ALWAYS" />
+
+                        </HBox>
+                        <PasswordField fx:id="passwordField" promptText="••••••••" styleClass="input-field" />
+                    </VBox>
+
+                    <CheckBox fx:id="rememberMeCheckBox" text="Remember me for 30 days" style="-fx-text-fill: #747d8c;" />
+                </children>
+            </VBox>
+
+            <!-- Actions -->
+            <VBox spacing="15.0">
+                <children>
+                    <Button fx:id="btnLogin" maxWidth="Infinity" onAction="#handleLogin"
+                            styleClass="btn-login" text="Sign In" />
+
+                    <!--  <HBox alignment="CENTER" spacing="8">
+                         <Label style="-fx-text-fill: #747d8c;" text="New here?" />
+                         <Label styleClass="link-label" text="Create an account" />
+                    </HBox> -->
+                </children>
+            </VBox>
+
+            <Button onAction="#handleExit" styleClass="btn-transparent" text="Exit Application" />
+        </VBox>
+    </children>
+</StackPane>

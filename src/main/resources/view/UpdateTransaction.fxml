@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane stylesheets="@style.css" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.UpdateTransactionController">
+    <children>
+        <BorderPane prefHeight="700.0" prefWidth="1000.0" styleClass="main-container" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+            <!-- SIDEBAR -->
+            <left>
+                <VBox prefWidth="240.0" styleClass="sidebar">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="5">
+                            <Label styleClass="logo-text" text="BDP" />
+                            <padding><Insets bottom="40" left="10" top="10" /></padding>
+                        </HBox>
+
+                        <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+                            <children>
+                                <Button maxWidth="Infinity" onAction="#handleCancel" styleClass="nav-button" text="Dashboard" />
+                                <Button maxWidth="Infinity" styleClass="nav-button, active" text="Transactions" />
+                            </children>
+                        </VBox>
+                    </children>
+                    <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+                </VBox>
+            </left>
+
+            <!-- MAIN CONTENT -->
+            <center>
+                <VBox alignment="TOP_CENTER" spacing="30.0" styleClass="content-area">
+                    <padding><Insets bottom="40" left="50" right="50" top="40" /></padding>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox>
+                            <Label styleClass="header-title" text="Update Transaction" />
+                            <Label styleClass="header-subtitle" text="Modify the existing entry details" />
+                        </VBox>
+                        <Pane HBox.hgrow="ALWAYS" />
+                        <Button onAction="#handleCancel" styleClass="btn-secondary" text="← Back to List" />
+                    </HBox>
+
+                    <!-- FORM CARD -->
+                    <VBox maxWidth="700.0" spacing="25.0" styleClass="form-card">
+
+                        <Label styleClass="card-title-large" text="Edit Details" />
+
+                        <GridPane hgap="25.0" vgap="20.0">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50" />
+                                <ColumnConstraints percentWidth="50" />
+                            </columnConstraints>
+
+                            <!-- Amount -->
+                            <VBox spacing="8.0" GridPane.columnIndex="0">
+                                <Label styleClass="input-label" text="Amount ($)" />
+                                <TextField fx:id="amountField" styleClass="input-field" />
+                            </VBox>
+
+                            <!-- Date -->
+                            <VBox spacing="8.0" GridPane.columnIndex="1">
+                                <Label styleClass="input-label" text="Date" />
+                                <DatePicker fx:id="dateField" maxWidth="Infinity" styleClass="input-field" />
+                            </VBox>
+
+                            <!-- Category -->
+                            <VBox spacing="8.0" GridPane.rowIndex="1">
+                                <Label styleClass="input-label" text="Category" />
+                                <ComboBox fx:id="cmbCategory" maxWidth="Infinity" styleClass="input-field" />
+                            </VBox>
+
+                        </GridPane>
+
+                        <!-- Note -->
+                        <VBox spacing="8.0">
+                            <Label styleClass="input-label" text="Note" />
+                            <TextArea fx:id="noteField" prefHeight="100.0" styleClass="input-field" wrapText="true" />
+                        </VBox>
+
+                        <Separator style="-fx-opacity: 0.5;">
+                            <VBox.margin>
+                                <Insets top="10.0" />
+                            </VBox.margin></Separator>
+
+                        <HBox alignment="CENTER_RIGHT" spacing="15.0">
+                            <Button onAction="#handleCancel" styleClass="btn-secondary" text="Discard Changes" />
+                            <Button fx:id="btnSave" onAction="#handleSave" styleClass="btn-primary" text="Update Transaction" />
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </center>
+        </BorderPane>
+    </children>
+</AnchorPane>
